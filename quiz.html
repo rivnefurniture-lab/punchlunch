@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Defence Exhibition Reality Check</title>
+<meta name="description" content="Six YES or NO questions about your defence exhibition presentation. Thirty seconds. Free result.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one viewfinder frame (crop marks) on charcoal; one decision per screen. Brand tokens from punchlunch.studio. Deliberately single dark look. */
+:root{
+  --bg:#111015;
+  --surface:#18171d;
+  --surface-2:#211f27;
+  --line:rgba(243,240,234,.10);
+  --line-2:rgba(243,240,234,.24);
+  --text:#F3F0EA;
+  --text-2:#BAB5AF;
+  --text-3:#8D877F;
+  --accent:#16E0E8;
+  --accent-2:#5CEFF5;
+  --accent-ink:#05181b;
+  --accent-soft:rgba(22,224,232,.12);
+  --visor:#EBC4EA;
+  --visor-ink:#24121f;
+  --visor-soft:rgba(235,196,234,.13);
+  --error:#FFA3A3;
+  --glow-a:rgba(120,40,90,.16);
+  --glow-b:rgba(22,224,232,.07);
+  --f-display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --f-serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --max:1120px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--f-display);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(70% 50% at 85% 0%,var(--glow-a),transparent 70%),radial-gradient(60% 45% at 0% 100%,var(--glow-b),transparent 70%)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* top bar */
+.top{max-width:var(--max);margin:0 auto;padding-block:18px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;text-decoration:none;color:var(--text)}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.top .tag{font:500 11px/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);text-align:right}
+.preview-chip{font:500 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--visor);border:1px solid var(--visor-soft);background:var(--visor-soft);padding:6px 9px;border-radius:999px;margin-left:10px;white-space:nowrap}
+
+/* the frame */
+.frame{position:relative;max-width:var(--max);margin:0 auto 56px;padding:clamp(28px,5vw,64px) clamp(18px,5vw,64px);
+  border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg) 100%)}
+.crop{position:absolute;inset:14px;pointer-events:none}
+.crop i{position:absolute;width:20px;height:20px;border:1.5px solid var(--accent);opacity:.55}
+.crop i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.crop i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.crop i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.crop i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.screen{animation:enter .45s var(--ease) both}
+.screen:focus{outline:none}
+@keyframes enter{from{opacity:.0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.eyebrow{font:500 12px/1.4 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;margin:0 0 18px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.mono{font-family:var(--f-mono)}
+
+/* buttons */
+.btn{appearance:none;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font:700 15px/1.2 var(--f-display);letter-spacing:.05em;text-transform:uppercase;padding:18px 28px;border-radius:999px;
+  background:var(--accent);color:var(--accent-ink);text-decoration:none;text-align:center;
+  transition:background .25s,box-shadow .25s,transform .2s var(--ease)}
+.btn:hover{background:var(--accent-2);box-shadow:0 12px 40px rgba(22,224,232,.28)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn .arr{font-family:var(--f-mono);font-weight:500}
+.linkbtn{appearance:none;background:none;border:0;padding:8px 2px;cursor:pointer;color:var(--text-2);font:500 14px/1.2 var(--f-mono);letter-spacing:.04em;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
+.linkbtn:hover{color:var(--text);text-decoration-color:var(--accent)}
+
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:center}
+.intro h1{margin:0 0 22px;font-weight:700;font-size:clamp(34px,5.6vw,72px);line-height:.98;letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance}
+.intro h1 .hl{color:var(--accent);display:block}
+.intro .support{margin:0 0 14px;font-size:clamp(17px,1.55vw,21px);color:var(--text-2);max-width:44ch}
+.intro .support b{color:var(--text);font-weight:600}
+.micro{font:500 12.5px/1.6 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin:0 0 30px}
+.mascot{position:relative;width:100%;max-width:440px;aspect-ratio:1/1;justify-self:center}
+.mascot img,.mascot canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mascot canvas{opacity:0;transition:opacity .6s var(--ease)}
+.mascot.live canvas{opacity:1}
+.mascot.live img{opacity:0;transition:opacity .6s var(--ease)}
+.mascot::after{content:"";position:absolute;left:12%;right:12%;bottom:6%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(22,224,232,.22),transparent);z-index:-1}
+
+/* question */
+.q-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font:500 12px/1.4 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px}
+.q-meta b{color:var(--text);font-weight:500}
+.q-meta .cat{color:var(--accent)}
+.progress{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:clamp(28px,5vw,52px)}
+.progress i{height:4px;border-radius:2px;background:var(--line-2)}
+.progress i.done{background:var(--accent)}
+.progress i.now{background:linear-gradient(90deg,var(--accent) 0 50%,var(--line-2) 50%)}
+.q-text{margin:0 0 clamp(28px,5vw,48px);font-weight:600;font-size:clamp(24px,3.3vw,40px);line-height:1.16;letter-spacing:-.012em;max-width:30ch;text-wrap:balance}
+.q-text:focus{outline:none}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,18px);max-width:760px}
+.ans{appearance:none;cursor:pointer;min-height:clamp(88px,13vw,128px);border-radius:16px;border:1.5px solid var(--line-2);background:var(--surface-2);
+  font:700 clamp(30px,4.4vw,48px)/1 var(--f-display);letter-spacing:.06em;color:var(--text);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:border-color .2s,background .2s,color .2s,transform .15s}
+.ans small{font:500 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--text-3)}
+.ans:hover{border-color:var(--accent)}
+.ans.no:hover{border-color:var(--visor)}
+.ans:active{transform:scale(.99)}
+.ans[aria-pressed="true"].yes{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ans[aria-pressed="true"].no{background:var(--visor);border-color:var(--visor);color:var(--visor-ink)}
+.ans[aria-pressed="true"] small{color:inherit;opacity:.7}
+.q-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;max-width:760px}
+.q-foot .hint{font:500 11px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+kbd{font:500 11px/1 var(--f-mono);border:1px solid var(--line-2);border-radius:4px;padding:2px 5px;color:var(--text-2)}
+
+/* result */
+.result{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px)}
+.score{display:flex;align-items:flex-end;gap:16px;margin:0 0 8px;flex-wrap:wrap}
+.score .n{font:700 clamp(72px,11vw,136px)/.82 var(--f-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.score .of{font:500 13px/1.45 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);padding-bottom:6px;max-width:20ch}
+.meter{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:360px;margin:16px 0 28px}
+.meter i{height:10px;border-radius:3px;background:var(--line);border:1px solid var(--line-2)}
+.meter i.gap{background:var(--visor);border-color:var(--visor)}
+.r-head{margin:0 0 14px;font-weight:700;font-size:clamp(28px,3.8vw,48px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+.r-core{margin:0 0 24px;color:var(--text-2);font-size:clamp(17px,1.4vw,19px);max-width:52ch}
+.diag{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:12px}
+.diag li{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:14px 16px;border-radius:12px;background:var(--visor-soft);border:1px solid rgba(235,196,234,.22)}
+.diag li .k{font:500 11px/1.6 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--visor);white-space:nowrap}
+.diag li p{margin:0;color:var(--text)}
+.diag li.ok{background:var(--accent-soft);border-color:rgba(22,224,232,.25)}
+.diag li.ok .k{color:var(--accent)}
+.side{display:grid;gap:22px;align-content:start}
+.challenge{margin:0;font-family:var(--f-serif);font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.15;color:var(--text)}
+.challenge b{font-family:var(--f-display);font-style:normal;font-weight:700;color:var(--accent);font-size:.72em;letter-spacing:.02em;text-transform:uppercase;display:block;margin-top:8px}
+.proof{display:grid;gap:12px}
+.film{display:grid;grid-template-columns:1fr;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--surface-2);text-decoration:none;transition:border-color .2s}
+.film:hover{border-color:var(--accent)}
+.film .thumb{position:relative;aspect-ratio:16/9;max-width:100%;background:#000}
+.film .thumb img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.film .play{position:absolute;left:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.film .play::before{content:"";margin-left:5px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent var(--accent-ink)}
+.film .badge{position:absolute;left:12px;top:12px;font:500 10.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;background:rgba(17,16,21,.82);color:var(--text);border:1px solid var(--line-2);padding:7px 9px;border-radius:999px}
+.film .cap{padding:14px 16px;display:grid;gap:4px}
+.film .cap strong{font-weight:600}
+.film .cap span{color:var(--text-2);font-size:15px}
+.film .cap em{font:500 12px/1.4 var(--f-mono);font-style:normal;letter-spacing:.08em;color:var(--accent)}
+.cta-block{display:grid;gap:12px;justify-items:start}
+.cta-block .micro{margin:0;text-transform:none;letter-spacing:.02em;font-size:13px;line-height:1.55;color:var(--text-3);max-width:46ch}
+.r-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px}
+
+.final{max-width:var(--max);margin:0 auto 64px;padding-inline:clamp(4px,2vw,24px);font-weight:700;font-size:clamp(20px,2.6vw,34px);line-height:1.12;letter-spacing:-.015em;text-transform:uppercase;color:var(--text-3);text-wrap:balance}
+.final span{color:var(--text)}
+
+/* form */
+.form-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.form-wrap h2{margin:0 0 14px;font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+.form-wrap .lede{color:var(--text-2);margin:0 0 18px;max-width:40ch}
+.recap{font:500 12px/1.7 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);border-left:2px solid var(--line-2);padding-left:12px}
+.recap b{color:var(--text);font-weight:500}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.field{display:grid;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label,.field .lbl{font:500 11.5px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2)}
+.field .opt{color:var(--text-3);text-transform:none;letter-spacing:.02em}
+input[type=text],input[type=email],input[type=date]{width:100%;font:400 16px/1.3 var(--f-display);color:var(--text);background:var(--surface-2);border:1.5px solid var(--line-2);border-radius:10px;padding:14px 14px;min-height:50px}
+input::placeholder{color:var(--text-3)}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+input[aria-invalid="true"]{border-color:var(--error)}
+input:disabled{opacity:.45}
+.date-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.date-row input[type=date]{flex:1 1 180px;width:auto}
+.field label.check,.check{display:flex;gap:10px;align-items:flex-start;font:400 15px/1.45 var(--f-display);letter-spacing:0;text-transform:none;color:var(--text-2);cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+.check b{color:var(--text);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.chips legend{padding:0;margin-bottom:7px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip span{display:inline-block;font:500 14px/1.2 var(--f-display);letter-spacing:0;text-transform:none;padding:11px 15px;border-radius:999px;border:1.5px solid var(--line-2);font-size:14px;color:var(--text-2);background:var(--surface-2)}
+.chip input:checked+span{border-color:var(--accent);color:var(--accent-ink);background:var(--accent)}
+.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.err{color:var(--error);font-size:14px;margin:0;min-height:0}
+.countdown{display:grid;gap:4px;padding:12px 14px;border-radius:10px;border:1px solid rgba(22,224,232,.25);background:var(--accent-soft)}
+.countdown .d{font:500 12px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.countdown p{margin:0;color:var(--text);font-size:15px}
+.countdown.past{border-color:rgba(255,163,163,.35);background:rgba(255,163,163,.08)}
+.countdown.past .d{color:var(--error)}
+.privacy{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--text-3);max-width:70ch}
+.submit-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+.form-error{grid-column:1/-1;margin:0;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,163,163,.35);background:rgba(255,163,163,.08);color:var(--text)}
+.form-error .addr{font-family:var(--f-mono);color:var(--error);user-select:all}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* done */
+.done{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,56px);align-items:center}
+.done h2{margin:0 0 14px;font-weight:700;font-size:clamp(32px,4.6vw,60px);line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+.done .lede{color:var(--text-2);font-size:clamp(17px,1.5vw,20px);margin:0 0 22px;max-width:46ch}
+.done .mascot{max-width:300px}
+.preview-note{margin-top:18px;font-size:14px;color:var(--text-3);border:1px dashed var(--line-2);border-radius:10px;padding:12px 14px}
+.preview-note summary{cursor:pointer;color:var(--visor);font:500 12px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.preview-note pre{margin:10px 0 0;max-height:280px;overflow:auto;font:400 12px/1.5 var(--f-mono);color:var(--text-2);white-space:pre-wrap;word-break:break-word}
+
+@media (max-width:820px){
+  .intro,.result,.form-wrap,.done{grid-template-columns:minmax(0,1fr)}
+  .intro .mascot{order:-1;max-width:220px;justify-self:start;margin:-6px 0 -8px}
+  .done .mascot{order:-1;max-width:180px;justify-self:start}
+  form{grid-template-columns:minmax(0,1fr)}
+  .top .tag{display:none}
+}
+@media (max-width:420px){
+  .btn{width:100%}
+  .frame{border-radius:16px}
+  .crop{inset:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>PUNCH LUNCH</a>
+  <span class="tag">Defence Exhibition Reality Check<span class="preview-chip" id="preview-chip" hidden>Preview</span></span>
+</header>
+
+<main class="frame" id="app">
+  <div class="crop" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <!-- 1. LANDING -->
+  <section class="screen" id="s-intro" aria-labelledby="intro-h" tabindex="-1">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">The Defence Exhibition Reality Check</p>
+        <h1 id="intro-h">Your competitors are coming for your customers. <span class="hl">Are you ready?</span></h1>
+        <p class="support">You paid for the stand. Shipped the hardware. Flew in the team. Your competitors did the same. <b>What makes buyers remember YOU?</b></p>
+        <p class="micro">Six uncomfortable questions. Thirty seconds. YES or NO. No excuses.</p>
+        <button class="btn" id="start" type="button">Find out if you are ready <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+      <div class="mascot" id="mascot" aria-hidden="true">
+        <img src="assets/img/quiz-mascot.png" alt="" width="640" height="493">
+        <canvas></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. QUESTIONS -->
+  <section class="screen" id="s-q" hidden aria-labelledby="q-text">
+    <div class="q-meta"><span>Scene <b id="q-num">01</b> / 06</span><span class="cat" id="q-cat"></span></div>
+    <div class="progress" id="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h2 class="q-text" id="q-text" tabindex="-1"></h2>
+    <div class="answers" role="group" aria-label="Your answer">
+      <button class="ans yes" type="button" data-a="YES" aria-pressed="false">YES<small>Y</small></button>
+      <button class="ans no" type="button" data-a="NO" aria-pressed="false">NO<small>N</small></button>
+    </div>
+    <div class="q-foot">
+      <button class="linkbtn" id="q-back" type="button">← Back</button>
+      <span class="hint">Keys <kbd>Y</kbd> <kbd>N</kbd></span>
+    </div>
+  </section>
+
+  <!-- 3. RESULT -->
+  <section class="screen" id="s-result" hidden aria-labelledby="r-head" tabindex="-1">
+    <div class="result">
+      <div>
+        <p class="eyebrow">Your result</p>
+        <p class="score"><span class="n" id="r-n">0</span><span class="of">of 6 possible presentation gaps</span></p>
+        <div class="meter" id="r-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 class="r-head" id="r-head"></h2>
+        <p class="r-core" id="r-core"></p>
+        <ul class="diag" id="r-diag"></ul>
+      </div>
+      <div class="side">
+        <p class="challenge">Think your presentation is stronger than your competitors’? <b>Let’s put that to the test.</b></p>
+        <div class="proof" id="proof">
+          <a class="film" href="https://vimeo.com/1221900072/9580935cfb" target="_blank" rel="noopener" data-film="apollotech-dalo">
+            <span class="thumb"><img src="assets/img/quiz-apollotech-dalo.jpg" alt="Opening frame of the ApolloTech film: Welcome to the era of unnamed operations" loading="lazy"><span class="badge">Actual Punch Lunch work</span><span class="play" aria-hidden="true"></span></span>
+            <span class="cap"><strong>ApolloTech at DALO</strong><span>Screened at DALO. Not one frame was filmed in real life.</span><em>Watch the film ↗</em></span>
+          </a>
+          <a class="film" href="https://vimeo.com/1245471072/8ac6a89e41" target="_blank" rel="noopener" data-film="aia-edif" id="film-aia" hidden>
+            <span class="thumb"><img src="assets/img/quiz-aia-edif.jpg" alt="Frame from the AIA film shown at EDIF" loading="lazy"><span class="badge">Actual Punch Lunch work</span><span class="play" aria-hidden="true"></span></span>
+            <span class="cap"><strong>AIA at EDIF</strong><span>Shown on the stand at EDIF 2026.</span><em>Watch the film ↗</em></span>
+          </a>
+        </div>
+        <div class="cta-block">
+          <button class="btn" id="cta" type="button"></button>
+          <p class="micro">Share your exhibition plans. If there is a fit, we will outline a creative direction and production schedule. No automatic mockup is promised.</p>
+        </div>
+      </div>
+      <div class="r-foot">
+        <button class="linkbtn" id="r-edit" type="button">Change my answers</button>
+        <button class="linkbtn" id="r-restart" type="button">Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FORM -->
+  <section class="screen" id="s-form" hidden aria-labelledby="f-h" tabindex="-1">
+    <div class="form-wrap">
+      <div>
+        <p class="eyebrow">Your exhibition</p>
+        <h2 id="f-h">Tell us about the show</h2>
+        <p class="lede">A few details so we can look at your product, your timing and what would work on the stand.</p>
+        <p class="recap" id="f-recap"></p>
+        <button class="linkbtn" id="f-back" type="button">← Back to my result</button>
+      </div>
+      <form id="lead" novalidate>
+        <div class="field full">
+          <label for="f-company">Company</label>
+          <input type="text" id="f-company" name="company" autocomplete="organization" required>
+          <p class="err" id="e-company" hidden></p>
+        </div>
+        <div class="field full">
+          <label for="f-event">Next exhibition</label>
+          <input type="text" id="f-event" name="event" list="events" placeholder="e.g. DSEI, Eurosatory, Navy Tech" required>
+          <datalist id="events"></datalist>
+          <p class="err" id="e-event" hidden></p>
+        </div>
+        <div class="field full">
+          <label for="f-date">Event date</label>
+          <div class="date-row">
+            <input type="date" id="f-date" name="eventDate">
+            <label class="check" for="f-nodate"><input type="checkbox" id="f-nodate" name="dateUnknown"> I do not know yet</label>
+          </div>
+          <div class="countdown" id="f-count" hidden aria-live="polite"><span class="d" id="f-count-d"></span><p id="f-count-m"></p></div>
+          <p class="err" id="e-date" hidden></p>
+        </div>
+        <div class="field full">
+          <label for="f-product">Featured product <span class="opt">(optional)</span></label>
+          <input type="text" id="f-product" name="product" placeholder="What will be on the stand?">
+        </div>
+        <fieldset class="field full chips" id="f-budget">
+          <legend class="lbl">Exhibition creative budget <span class="opt">(optional)</span></legend>
+          <label class="chip"><input type="radio" name="budget" id="b1" value="Already allocated"><span>Already allocated</span></label>
+          <label class="chip"><input type="radio" name="budget" id="b2" value="Under discussion"><span>Under discussion</span></label>
+          <label class="chip"><input type="radio" name="budget" id="b3" value="Not allocated yet"><span>Not allocated yet</span></label>
+          <label class="chip"><input type="radio" name="budget" id="b4" value="Prefer not to say"><span>Prefer not to say</span></label>
+        </fieldset>
+        <div class="field full">
+          <label for="f-email">Work email</label>
+          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required>
+          <p class="err" id="e-email" hidden></p>
+        </div>
+        <div class="field full">
+          <label class="check" for="f-consent"><input type="checkbox" id="f-consent" name="consent"> <span><b>Punch Lunch may contact me about this request.</b></span></label>
+          <p class="err" id="e-consent" hidden></p>
+          <label class="check" for="f-optin"><input type="checkbox" id="f-optin" name="marketing"> <span>Also send me occasional Punch Lunch news. <span class="opt">(optional)</span></span></label>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="privacy">We use these details only to answer this request. Your quiz answers are saved with it. No newsletter unless you tick the box above.</p>
+        <p class="form-error" id="f-error" role="alert" hidden></p>
+        <div class="submit-row">
+          <button class="btn" id="f-submit" type="submit">Let’s see what we could create <span class="arr" aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. CONFIRMATION -->
+  <section class="screen" id="s-done" hidden aria-labelledby="d-h" tabindex="-1">
+    <div class="done">
+      <div>
+        <p class="eyebrow">Request received</p>
+        <h2 id="d-h">Got it. Your request is in.</h2>
+        <p class="lede">We’ll review your product, timing and the brief before proposing the next step.</p>
+        <div class="countdown" id="d-count" hidden><span class="d" id="d-count-d"></span><p id="d-count-m"></p></div>
+        <details class="preview-note" id="d-preview" hidden>
+          <summary>Preview: nothing was sent</summary>
+          <p>This preview is not connected to the lead sheet yet. On the live page the request below goes to the team.</p>
+          <pre id="d-json"></pre>
+        </details>
+      </div>
+      <div class="mascot" aria-hidden="true"><img src="assets/img/quiz-mascot.png" alt="" width="640" height="493"></div>
+    </div>
+  </section>
+</main>
+
+<p class="final" id="final" hidden>Your competitors do not need better technology to steal the spotlight. <span>They only need to make theirs easier to understand and harder to forget.</span></p>
+
+<div class="sr-only" id="sr" aria-live="polite"></div>
+
+<script>
+window.PL_QUIZ_CONFIG = {
+  "preview": false,
+  "leadEndpoint": "https://script.google.com/macros/s/AKfycbxsq90ON8sKjgFRwVTKBanAHBQj9YG1OBzxqjoByzUX-bPKQ1UELLuznTfdw1fljm1Y/exec",
+  "trackEndpoint": "https://script.google.com/macros/s/AKfycbxsq90ON8sKjgFRwVTKBanAHBQj9YG1OBzxqjoByzUX-bPKQ1UELLuznTfdw1fljm1Y/exec",
+  "showAiaCase": false,
+  "contactEmail": "becool@punchlunch.studio"
+};
+</script>
+<script>
+(function(){
+  "use strict";
+  var CFG = window.PL_QUIZ_CONFIG || {};
+  var QUESTIONS = [
+    {cat:"Instant clarity", text:"If a buyer gives your stand 15 seconds, can they understand why your technology is worth choosing without a salesperson stepping in?",
+     diag:"A buyer may need your team to explain the value before the product can make an impression."},
+    {cat:"Visual competitiveness", text:"If your closest competitor unveiled a spectacular product film tomorrow, would your current exhibition presentation still turn heads?",
+     diag:"Your current presentation may struggle to compete for attention against a more cinematic rival."},
+    {cat:"Operational demonstration", text:"Can you show your product performing its real mission without relying on slides, brochures or cheap looking videos that make your company look amateur?",
+     diag:"The operational value of your technology may still be trapped in slides or underwhelming footage."},
+    {cat:"Distinctiveness", text:"If we removed your logo, would buyers still recognize your presentation as YOUR brand?",
+     diag:"Your presentation may be difficult to distinguish from other defence brands."},
+    {cat:"Competitive awareness", text:"Have you actually compared your current exhibition presentation against the public materials of your most relevant competitors?",
+     diag:"You are entering the exhibition without a documented comparison of public competitor presentations."},
+    {cat:"Memorability", text:"Do you have one visual moment buyers are likely to remember after visiting ten other stands?",
+     diag:"There may be no clear visual moment for a buyer to recall after leaving your stand."}
+  ];
+  var BANDS = [
+    {min:0,max:1,key:"0-1",head:"Confident? Now prove it.",core:"Your answers suggest a strong presentation. But confidence is not a buyer memory test. See how your public materials compare before the show."},
+    {min:2,max:3,key:"2-3",head:"Your competitors have an opening.",core:"Your answers expose presentation gaps. Another manufacturer may explain its advantage faster or make a stronger impression."},
+    {min:4,max:6,key:"4-6",head:"Your competitors must love you.",core:"You paid to get in front of buyers. Yet your own answers suggest your presentation may be making their job easier. Your technology deserves better."}
+  ];
+  var CTA = {A:"Show me what my product could look like", B:"Show me how to outshine my competitors"};
+  var EVENTS = ["DSEI","Eurosatory","IDEX","Milipol","Enforce Tac","IAV","Navy Tech & Seabed Defence","Security & Policing","SHOT Show","AUSA Annual Meeting","MSPO","UDT (Undersea Defence Technology)","K-DEX","Paris Air Show","Farnborough Airshow"];
+
+  var state = {answers:[null,null,null,null,null,null], i:0, started:false, formStarted:false, formOpenedAt:0, sending:false};
+  var $ = function(id){return document.getElementById(id);};
+  var screens = ["s-intro","s-q","s-result","s-form","s-done"];
+
+  /* ---------- helpers ---------- */
+  function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null;}}
+  function uid(){try{return crypto.randomUUID();}catch(e){return 's'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);}}
+  var sessionId = uid();
+  var variant = store("pl_quiz_cta");
+  if(variant!=="A" && variant!=="B"){ variant = Math.random()<0.5?"A":"B"; store("pl_quiz_cta",variant); }
+  var source = (function(){
+    var o={page:location.href.split("#")[0], referrer:document.referrer||""};
+    try{ var q=new URLSearchParams(location.search); ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","ref"].forEach(function(k){ if(q.get(k)) o[k]=q.get(k); }); }catch(e){}
+    return o;
+  })();
+
+  function track(name, data){
+    var ev = Object.assign({event:"pl_quiz_"+name, quiz_session:sessionId, cta_variant:variant, ts:new Date().toISOString()}, data||{});
+    try{ (window.dataLayer = window.dataLayer || []).push(ev); }catch(e){}
+    if(CFG.trackEndpoint){
+      try{
+        var body = JSON.stringify(Object.assign({type:"event"}, ev, {source:source}));
+        if(navigator.sendBeacon){ navigator.sendBeacon(CFG.trackEndpoint, new Blob([body],{type:"text/plain;charset=utf-8"})); }
+        else { fetch(CFG.trackEndpoint,{method:"POST",body:body,headers:{"Content-Type":"text/plain;charset=utf-8"},keepalive:true}).catch(function(){}); }
+      }catch(e){}
+    }
+  }
+  function say(msg){ var sr=$("sr"); sr.textContent=""; setTimeout(function(){sr.textContent=msg;},30); }
+  function show(id, focusEl){
+    screens.forEach(function(s){ $(s).hidden = (s!==id); });
+    $("final").hidden = !(id==="s-result" || id==="s-done");
+    var sec=$(id); sec.style.animation="none"; void sec.offsetWidth; sec.style.animation="";
+    document.dispatchEvent(new CustomEvent("plquiz:screen",{detail:id}));
+    var f = focusEl || sec;
+    try{ f.focus({preventScroll:true}); }catch(e){ f.focus(); }
+    var top = $("app").getBoundingClientRect().top + window.scrollY - 12;
+    if(window.scrollY > top) window.scrollTo({top:Math.max(0,top), behavior:"smooth"});
+  }
+  function pad(n){return (n<10?"0":"")+n;}
+  function gapCount(){ return state.answers.filter(function(a){return a==="NO";}).length; }
+  function band(n){ for(var b=0;b<BANDS.length;b++){ if(n>=BANDS[b].min && n<=BANDS[b].max) return BANDS[b]; } return BANDS[0]; }
+  function allAnswered(){ return state.answers.every(function(a){return a==="YES"||a==="NO";}); }
+
+  /* ---------- questions ---------- */
+  function renderQ(){
+    var q = QUESTIONS[state.i];
+    $("q-num").textContent = pad(state.i+1);
+    $("q-cat").textContent = q.cat;
+    $("q-text").textContent = q.text;
+    var bars = $("progress").children;
+    var answeredCount = state.answers.filter(function(a){return a;}).length;
+    for(var k=0;k<6;k++){ bars[k].className = state.answers[k] ? "done" : (k===state.i ? "now" : ""); }
+    $("progress").setAttribute("aria-valuenow", String(answeredCount));
+    document.querySelectorAll(".ans").forEach(function(b){ b.setAttribute("aria-pressed", String(state.answers[state.i]===b.getAttribute("data-a"))); });
+    say("Question "+(state.i+1)+" of 6. "+q.text);
+  }
+  function startQuiz(){
+    if(!state.started){ state.started=true; track("start"); }
+    state.i = 0; show("s-q", $("q-text")); renderQ();
+  }
+  var advancing=false;
+  function answer(a){
+    if(advancing) return;
+    state.answers[state.i]=a;
+    track("answer",{question:state.i+1, category:QUESTIONS[state.i].cat, answer:a});
+    document.querySelectorAll(".ans").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-a")===a)); });
+    advancing=true;
+    setTimeout(function(){
+      advancing=false;
+      var next = state.answers.findIndex(function(x,ix){return ix>state.i && !x;});
+      if(state.i<5){ state.i = state.i+1; renderQ(); try{$("q-text").focus({preventScroll:true});}catch(e){} }
+      else if(allAnswered()){ showResult(); }
+      else { state.i = state.answers.findIndex(function(x){return !x;}); renderQ(); }
+    }, 240);
+  }
+  function back(){
+    if(state.i===0){ show("s-intro"); return; }
+    state.i--; renderQ(); try{$("q-text").focus({preventScroll:true});}catch(e){}
+  }
+
+  /* ---------- result ---------- */
+  var resultTracked=false;
+  function showResult(){
+    if(!allAnswered()) return;
+    var n=gapCount(), b=band(n);
+    $("r-n").textContent = String(n);
+    var cells=$("r-meter").children; var noIdx=[];
+    state.answers.forEach(function(a,ix){ if(a==="NO") noIdx.push(ix); });
+    for(var k=0;k<6;k++){ cells[k].className = k<n ? "gap" : ""; }
+    $("r-head").textContent = b.head.toUpperCase();
+    $("r-core").textContent = b.core;
+    var ul=$("r-diag"); ul.innerHTML="";
+    if(noIdx.length===0){
+      var li=document.createElement("li"); li.className="ok";
+      var k0=document.createElement("span"); k0.className="k"; k0.textContent="0 gaps";
+      var p0=document.createElement("p"); p0.textContent="You sound confident. Have actual buyers compared your presentation with the alternatives?";
+      li.appendChild(k0); li.appendChild(p0); ul.appendChild(li);
+    } else {
+      noIdx.slice(0,2).forEach(function(ix){
+        var li=document.createElement("li");
+        var k1=document.createElement("span"); k1.className="k"; k1.textContent="Q"+(ix+1)+" · "+QUESTIONS[ix].cat;
+        var p1=document.createElement("p"); p1.textContent=QUESTIONS[ix].diag;
+        li.appendChild(k1); li.appendChild(p1); ul.appendChild(li);
+      });
+    }
+    $("cta").innerHTML=""; $("cta").appendChild(document.createTextNode(CTA[variant]+" ")); var ar=document.createElement("span"); ar.className="arr"; ar.setAttribute("aria-hidden","true"); ar.textContent="→"; $("cta").appendChild(ar);
+    show("s-result", $("s-result"));
+    say(n+" of 6 possible presentation gaps. "+b.head);
+    if(!resultTracked){ resultTracked=true; track("complete",{gaps:n, band:b.key}); track("cta_view",{variant:variant}); }
+    else { track("result_updated",{gaps:n, band:b.key}); }
+  }
+
+  /* ---------- countdown ---------- */
+  function daysUntil(iso){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(iso||"")) return null;
+    var p=iso.split("-").map(Number); var ev=Date.UTC(p[0],p[1]-1,p[2]);
+    var t=new Date(); var today=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());
+    return Math.round((ev-today)/86400000);
+  }
+  function countdownMessage(d){
+    if(d===null) return {label:"", msg:"Tell us the exhibition date and we can plan the creative scope and delivery schedule around it.", kind:"unknown"};
+    if(d<0) return {label:"Date has passed", msg:"That date has passed. Choose your next event.", kind:"past"};
+    var label = d===0 ? "The show is today" : (d===1 ? "1 day to go" : d+" days to go");
+    var msg;
+    if(d<=13) msg="The show is close. Let’s assess a focused or accelerated deliverable based on the assets and approval process available.";
+    else if(d<=29) msg="Your competitors are preparing. We can discuss an accelerated production and confirm the creative scope, approvals and delivery date.";
+    else if(d<=60) msg="Thirty days is enough to create something spectacular. We can build your film around the show, provided we lock the scope and approvals.";
+    else if(d<=120) msg="Plenty of runway to create a cinematic film and supporting exhibition assets that buyers will remember.";
+    else msg="Perfect time to plan a distinctive concept and align production with the launch and commercial calendar.";
+    return {label:label, msg:msg, kind:"future"};
+  }
+  function paintCountdown(boxId){
+    var unknown=$("f-nodate").checked, iso=$("f-date").value, box=$(boxId);
+    var d = unknown ? null : daysUntil(iso);
+    if(!unknown && d===null){ box.hidden=true; return null; }
+    var c=countdownMessage(d);
+    $(boxId+"-d").textContent = unknown ? "Date not set" : c.label;
+    $(boxId+"-m").textContent = c.msg;
+    box.classList.toggle("past", c.kind==="past");
+    box.hidden=false;
+    return d;
+  }
+
+  /* ---------- form ---------- */
+  function openForm(){
+    track("cta_click",{variant:variant});
+    var n=gapCount();
+    $("f-recap").innerHTML="";
+    var r=document.createElement("span"); r.textContent="Your result: "; var bb=document.createElement("b"); bb.textContent=n+" of 6 possible gaps"; $("f-recap").appendChild(r); $("f-recap").appendChild(bb);
+    state.formOpenedAt = Date.now();
+    show("s-form", $("f-company"));
+  }
+  function setErr(field, msg){
+    var e=$("e-"+field); var inputId={company:"f-company",event:"f-event",date:"f-date",email:"f-email",consent:"f-consent"}[field];
+    if(msg){ e.textContent=msg; e.hidden=false; $(inputId).setAttribute("aria-invalid","true"); $(inputId).setAttribute("aria-describedby","e-"+field); }
+    else { e.textContent=""; e.hidden=true; $(inputId).removeAttribute("aria-invalid"); $(inputId).removeAttribute("aria-describedby"); }
+    return !msg;
+  }
+  function validate(){
+    var ok=true, first=null;
+    function check(field, msg, el){ var good=setErr(field,msg); if(!good){ ok=false; if(!first) first=el; } }
+    var company=$("f-company").value.trim(), ev=$("f-event").value.trim(), email=$("f-email").value.trim();
+    check("company", company?"":"Add your company name.", $("f-company"));
+    check("event", ev?"":"Add the exhibition you are preparing for.", $("f-event"));
+    var unknown=$("f-nodate").checked, iso=$("f-date").value, d=daysUntil(iso);
+    var dateMsg = unknown ? "" : (d===null ? "Pick the event date or tick “I do not know yet”." : (d<0 ? "That date has passed. Choose your next event." : ""));
+    check("date", dateMsg, $("f-date"));
+    check("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?"":"Add a work email so we can reply.", $("f-email"));
+    check("consent", $("f-consent").checked?"":"Tick this box so we are allowed to contact you about this request.", $("f-consent"));
+    if(first){ try{first.focus();}catch(e){} }
+    return ok;
+  }
+  function routing(p){
+    if(!p.eventDateKnown || !p.product) return "Research lead";
+    if(p.daysToEvent>=0 && p.daysToEvent<=120 && p.budget==="Already allocated") return "Priority lead";
+    return "Nurture lead";
+  }
+  function payload(){
+    var unknown=$("f-nodate").checked, iso=$("f-date").value, d=unknown?null:daysUntil(iso);
+    var budgetEl=document.querySelector('input[name="budget"]:checked');
+    var n=gapCount(), b=band(n), a={};
+    state.answers.forEach(function(x,ix){ a["q"+(ix+1)]=x; });
+    var p={
+      type:"lead", quizSession:sessionId, submittedAt:new Date().toISOString(),
+      answers:a, gapCount:n, resultBand:b.key, ctaVariant:variant, ctaText:CTA[variant],
+      company:$("f-company").value.trim(), event:$("f-event").value.trim(),
+      eventDate: unknown ? "unknown" : iso, eventDateKnown: !unknown, daysToEvent: d,
+      product:$("f-product").value.trim(), budget: budgetEl ? budgetEl.value : "",
+      email:$("f-email").value.trim(),
+      consentContact:true, consentTimestamp:new Date().toISOString(), marketingOptIn:$("f-optin").checked,
+      source:source
+    };
+    p.routing = routing(p);
+    p.routingNote = "Decision owner is not asked in the form; confirm it on first contact before treating as Priority.";
+    return p;
+  }
+  function showFormError(){
+    var e=$("f-error"); e.innerHTML="";
+    e.appendChild(document.createTextNode("We could not send your request. Check your connection and try again, or email us at "));
+    var s=document.createElement("span"); s.className="addr"; s.textContent=CFG.contactEmail||"becool@punchlunch.studio"; e.appendChild(s);
+    e.appendChild(document.createTextNode("."));
+    e.hidden=false;
+  }
+  function finish(p, wasSent){
+    var d=paintCountdown("d-count"); if($("f-nodate").checked){ $("d-count").hidden=true; }
+    if(!wasSent && CFG.preview){ $("d-json").textContent=JSON.stringify(p,null,2); $("d-preview").hidden=false; }
+    show("s-done", $("s-done"));
+    say("Got it. Your request is in.");
+  }
+  function submit(ev){
+    ev.preventDefault();
+    if(state.sending) return;
+    $("f-error").hidden=true;
+    if(!validate()) return;
+    var p=payload();
+    var bot = $("f-website").value || (Date.now()-state.formOpenedAt < 2500);
+    if(bot){ finish(p,true); return; }
+    track("lead_submit",{routing:p.routing, gaps:p.gapCount, budget:p.budget||"none", days_to_event:p.daysToEvent});
+    if(!CFG.leadEndpoint){
+      if(CFG.preview){ finish(p,false); } else { showFormError(); }
+      return;
+    }
+    state.sending=true; var btn=$("f-submit"); btn.disabled=true;
+    fetch(CFG.leadEndpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json().catch(function(){return {ok:true};}); })
+      .then(function(j){ if(j && j.ok===false) throw new Error(j.error||"rejected"); finish(p,true); })
+      .catch(function(){ showFormError(); track("lead_error"); })
+      .then(function(){ state.sending=false; btn.disabled=false; });
+  }
+
+  /* ---------- wiring ---------- */
+  function init(){
+    if(CFG.preview) $("preview-chip").hidden=false;
+    if(CFG.showAiaCase) $("film-aia").hidden=false;
+    var dl=$("events"); EVENTS.forEach(function(n){ var o=document.createElement("option"); o.value=n; dl.appendChild(o); });
+    $("start").addEventListener("click", startQuiz);
+    document.querySelectorAll(".ans").forEach(function(b){ b.addEventListener("click", function(){ answer(b.getAttribute("data-a")); }); });
+    $("q-back").addEventListener("click", back);
+    document.addEventListener("keydown", function(e){
+      if($("s-q").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+      var t=e.target; if(t && (t.tagName==="INPUT"||t.tagName==="TEXTAREA")) return;
+      if(e.key==="y"||e.key==="Y"){ e.preventDefault(); answer("YES"); }
+      else if(e.key==="n"||e.key==="N"){ e.preventDefault(); answer("NO"); }
+    });
+    $("r-edit").addEventListener("click", function(){ state.i=5; show("s-q", $("q-text")); renderQ(); });
+    $("r-restart").addEventListener("click", function(){ state.answers=[null,null,null,null,null,null]; state.i=0; resultTracked=false; track("restart"); show("s-q",$("q-text")); renderQ(); });
+    $("cta").addEventListener("click", openForm);
+    $("f-back").addEventListener("click", function(){ show("s-result", $("s-result")); });
+    document.querySelectorAll(".film").forEach(function(a){ a.addEventListener("click", function(){ track("case_study_click",{film:a.getAttribute("data-film")}); }); });
+    $("lead").addEventListener("focusin", function(){ if(!state.formStarted){ state.formStarted=true; track("form_start"); } });
+    $("f-nodate").addEventListener("change", function(){ $("f-date").disabled=this.checked; if(this.checked){ setErr("date",""); } paintCountdown("f-count"); });
+    $("f-date").addEventListener("input", function(){ paintCountdown("f-count"); });
+    $("f-date").addEventListener("change", function(){ paintCountdown("f-count"); var d=daysUntil(this.value); if(d!==null && d>=0) setErr("date",""); });
+    ["company","event","email"].forEach(function(f){ $("f-"+f).addEventListener("input", function(){ if(this.getAttribute("aria-invalid")) setErr(f,""); }); });
+    $("f-consent").addEventListener("change", function(){ if(this.checked) setErr("consent",""); });
+    $("lead").addEventListener("submit", submit);
+    track("page_view",{source:source.utm_source||source.src||""});
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const holder = document.getElementById('mascot');
+const canvas = holder && holder.querySelector('canvas');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hasWebGL(){ try{ const c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
+if(holder && canvas && hasWebGL()){
+  const cfg = window.PL_QUIZ_CONFIG || {};
+  const loader = new GLTFLoader();
+  if(cfg.mascotModule){
+    import(cfg.mascotModule).then(m => {
+      const bin = atob(m.default); const buf = new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) buf[i] = bin.charCodeAt(i);
+      loader.parse(buf.buffer, '', g => init(g.scene), () => {});
+    }).catch(() => {});
+  } else {
+    loader.load('assets/models/punch_lunch_logo.glb', g => init(g.scene), undefined, () => {});
+  }
+}
+function init(model){
+  let renderer;
+  try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }catch(e){ return; }
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100); camera.position.set(0,0,7);
+  scene.add(new THREE.HemisphereLight(0xbfeaf2, 0x0a1418, 0.95));
+  const key = new THREE.DirectionalLight(0xffffff, 2.0); key.position.set(3,4,5); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(2,-1,4); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0x25f0ff, 1.2); rim.position.set(-5,-1.5,-3); scene.add(rim);
+  const box = new THREE.Box3().setFromObject(model);
+  const ctr = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+  model.position.sub(ctr);
+  model.scale.setScalar(3.6/Math.max(size.x,size.y,size.z));
+  const pivot = new THREE.Group(); pivot.add(model); scene.add(pivot);
+  pivot.rotation.set(0.08, 0.35, 0);
+  function resize(){ const r = holder.getBoundingClientRect(); const s = Math.max(1, Math.round(Math.min(r.width, r.height))); renderer.setSize(s, s, false); camera.aspect = 1; camera.updateProjectionMatrix(); }
+  resize();
+  if('ResizeObserver' in window) new ResizeObserver(resize).observe(holder); else addEventListener('resize', resize);
+  let px = 0, py = 0;
+  addEventListener('pointermove', e => { px = (e.clientX/innerWidth)*2-1; py = (e.clientY/innerHeight)*2-1; }, {passive:true});
+  const intro = document.getElementById('s-intro');
+  let ry = 0.35, rx = 0.08, punch = 0;
+  document.getElementById('start')?.addEventListener('pointerenter', () => { punch = 1; });
+  renderer.render(scene, camera);
+  holder.classList.add('live');
+  if(reduce) return;
+  const t0 = performance.now();
+  (function tick(now){
+    requestAnimationFrame(tick);
+    if(intro.hidden || document.hidden) return;
+    const t = (now - t0)/1000;
+    const tY = 0.35 + px*0.45 + Math.sin(t*0.7)*0.08;
+    const tX = 0.08 + py*0.18;
+    ry += (tY - ry)*0.06; rx += (tX - rx)*0.06;
+    punch *= 0.92;
+    pivot.rotation.set(rx, ry, Math.sin(t*1.1)*0.025);
+    pivot.position.set(0, Math.sin(t*1.4)*0.06, punch*0.6);
+    renderer.render(scene, camera);
+  })(t0);
+}
+</script>
+
+</body>
+</html>
