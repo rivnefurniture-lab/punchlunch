@@ -357,7 +357,7 @@ input:disabled{opacity:.45}
           <label class="check" for="f-optin"><input type="checkbox" id="f-optin" name="marketing"> <span>Also send me occasional Punch Lunch news. <span class="opt">(optional)</span></span></label>
         </div>
         <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
-        <p class="privacy">We use these details only to answer this request. Your quiz answers are saved with it. No newsletter unless you tick the box above.</p>
+        <p class="privacy">We use these details only to answer this request. Your quiz answers are saved with it. No newsletter unless you tick the box above. We count visits by country to improve this page.</p>
         <p class="form-error" id="f-error" role="alert" hidden></p>
         <div class="submit-row">
           <button class="btn" id="f-submit" type="submit">Let’s see what we could create <span class="arr" aria-hidden="true">→</span></button>
@@ -395,7 +395,8 @@ window.PL_QUIZ_CONFIG = {
   "leadEndpoint": "https://script.google.com/macros/s/AKfycbxsq90ON8sKjgFRwVTKBanAHBQj9YG1OBzxqjoByzUX-bPKQ1UELLuznTfdw1fljm1Y/exec",
   "trackEndpoint": "https://script.google.com/macros/s/AKfycbxsq90ON8sKjgFRwVTKBanAHBQj9YG1OBzxqjoByzUX-bPKQ1UELLuznTfdw1fljm1Y/exec",
   "showAiaCase": false,
-  "contactEmail": "becool@punchlunch.studio"
+  "contactEmail": "becool@punchlunch.studio",
+  "geoEndpoint": "/api/geo"
 };
 </script>
 <script>
@@ -440,19 +441,40 @@ window.PL_QUIZ_CONFIG = {
     return o;
   })();
 
+  /* where the visitor is: country/city from the site's own /api/geo (Vercel edge headers), plus timezone, language, device */
+  var geo = {country:"", region:"", city:""};
+  var env = {tz:"", lang:"", device:""};
+  try{ env.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; }catch(e){}
+  try{ env.lang = navigator.language || ""; }catch(e){}
+  try{ env.device = (window.matchMedia("(pointer:coarse)").matches || window.innerWidth < 820) ? "mobile" : "desktop"; }catch(e){}
+  var t0 = Date.now();
+  var geoReady = Promise.resolve();
+  if(CFG.geoEndpoint && window.fetch){
+    geoReady = Promise.race([
+      fetch(CFG.geoEndpoint,{cache:"no-store"}).then(function(r){ return r.ok ? r.json() : {}; })
+        .then(function(j){ geo.country = j.country || ""; geo.region = j.region || ""; geo.city = j.city || ""; })
+        .catch(function(){}),
+      new Promise(function(res){ setTimeout(res, 1500); })
+    ]);
+  }
   function track(name, data){
     var ev = Object.assign({event:"pl_quiz_"+name, quiz_session:sessionId, cta_variant:variant, ts:new Date().toISOString()}, data||{});
-    try{ (window.dataLayer = window.dataLayer || []).push(ev); }catch(e){}
-    if(CFG.trackEndpoint){
+    try{ (window.dataLayer = window.dataLayer || []).push(Object.assign({}, ev, {country:geo.country, device:env.device})); }catch(e){}
+    if(!CFG.trackEndpoint) return;
+    function send(){
       try{
-        var body = JSON.stringify(Object.assign({type:"event"}, ev, {source:source}));
+        var body = JSON.stringify(Object.assign({type:"event"}, ev, {source:source, geo:geo, env:env}));
         if(navigator.sendBeacon){ navigator.sendBeacon(CFG.trackEndpoint, new Blob([body],{type:"text/plain;charset=utf-8"})); }
         else { fetch(CFG.trackEndpoint,{method:"POST",body:body,headers:{"Content-Type":"text/plain;charset=utf-8"},keepalive:true}).catch(function(){}); }
       }catch(e){}
     }
+    if(name === "leave") send(); else geoReady.then(send, send);
   }
   function say(msg){ var sr=$("sr"); sr.textContent=""; setTimeout(function(){sr.textContent=msg;},30); }
+  var currentScreen = "s-intro";
+  var SCREEN_NAMES = {"s-intro":"intro","s-q":"question","s-result":"result","s-form":"form","s-done":"done"};
   function show(id, focusEl){
+    currentScreen = id;
     screens.forEach(function(s){ $(s).hidden = (s!==id); });
     $("final").hidden = !(id==="s-result" || id==="s-done");
     var sec=$(id); sec.style.animation="none"; void sec.offsetWidth; sec.style.animation="";
@@ -589,7 +611,7 @@ window.PL_QUIZ_CONFIG = {
     check("company", company?"":"Add your company name.", $("f-company"));
     check("event", ev?"":"Add the exhibition you are preparing for.", $("f-event"));
     var unknown=$("f-nodate").checked, iso=$("f-date").value, d=daysUntil(iso);
-    var dateMsg = unknown ? "" : (d===null ? "Pick the event date or tick “I do not know yet”." : (d<0 ? "That date has passed. Choose your next event." : ""));
+    var dateMsg = unknown ? "" : (d===null ? "Pick the event date or tick “I do not know yet”." : (d<0 ? "That date has passed. Choose your next event." : (d>1100 ? "Check the year: that date is more than three years away." : "")));
     check("date", dateMsg, $("f-date"));
     check("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?"":"Add a work email so we can reply.", $("f-email"));
     check("consent", $("f-consent").checked?"":"Tick this box so we are allowed to contact you about this request.", $("f-consent"));
@@ -616,6 +638,8 @@ window.PL_QUIZ_CONFIG = {
       consentContact:true, consentTimestamp:new Date().toISOString(), marketingOptIn:$("f-optin").checked,
       source:source
     };
+    p.geo = {country:geo.country, region:geo.region, city:geo.city};
+    p.env = env;
     p.routing = routing(p);
     p.routingNote = "Decision owner is not asked in the form; confirm it on first contact before treating as Priority.";
     return p;
@@ -681,6 +705,11 @@ window.PL_QUIZ_CONFIG = {
     $("f-consent").addEventListener("change", function(){ if(this.checked) setErr("consent",""); });
     $("lead").addEventListener("submit", submit);
     track("page_view",{source:source.utm_source||source.src||""});
+    document.addEventListener("visibilitychange", function(){
+      if(document.visibilityState !== "hidden") return;
+      var answered = state.answers.filter(function(a){return a;}).length;
+      track("leave",{screen:SCREEN_NAMES[currentScreen]||currentScreen, question: currentScreen==="s-q" ? state.i+1 : null, answered:answered, seconds:Math.round((Date.now()-t0)/1000)});
+    });
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
